@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "policy_premium",
+  "description": "One row per policy term with written and earned premium as of the reporting date.",
+  "x-version": "2.0.0",
+  "x-owner": "financial-reporting",
+  "x-primary-key": [
+    "policy_id",
+    "effective_date"
+  ],
+  "type": "object",
+  "required": [
+    "policy_id",
+    "effective_date",
+    "state",
+    "line_of_business",
+    "written_premium",
+    "earned_premium",
+    "agent_id"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "pattern": "^P[0-9]{7}$",
+      "description": "Policy number"
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Start of the policy term"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "DC",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY"
+      ]
+    },
+    "line_of_business": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "home",
+        "commercial_property",
+        "workers_comp",
+        "general_liability",
+        "cyber"
+      ]
+    },
+    "written_premium": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Premium for the full term, USD"
+    },
+    "earned_premium": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Portion of written premium earned to date, USD, daily pro rata"
+    },
+    "agent_id": {
+      "type": "string",
+      "pattern": "^A[0-9]{5}$"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "USD"
+      ],
+      "description": "Currency of premium amounts"
+    }
+  }
+}
